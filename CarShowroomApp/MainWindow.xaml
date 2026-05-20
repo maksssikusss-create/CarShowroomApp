@@ -1,0 +1,225 @@
+﻿<Window x:Class="CarShowroomApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CarShowroomApp"
+        mc:Ignorable="d"
+        Title="CarShowroom - Лабораторная работа №4" Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <!-- Разметка сетки: Заголовок, Контент, Кнопки внизу -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="#FF2E7D32">
+            <Label Content="🚗 Управление данными Автосалона" 
+                   FontSize="24" FontWeight="Bold" Foreground="White"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- Основной контент с вкладками -->
+        <TabControl Grid.Row="1" Margin="10">
+
+            <!-- Вкладка 1: Клиенты -->
+            <TabItem Header="👥 Клиенты">
+                <Grid Margin="10">
+                    <DataGrid x:Name="DataGridClients" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ClientID}" Width="50"/>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="120"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="150"/>
+                            <DataGridTextColumn Header="Паспорт" Binding="{Binding Passport}" Width="120"/>
+
+                            <!-- Кнопка Изменить -->
+                            <DataGridTemplateColumn Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="✏️" Click="BtnEditClient_Click" Tag="{Binding}" Margin="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Кнопка Удалить -->
+                            <DataGridTemplateColumn Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="🗑️" Click="BtnDeleteClient_Click" Tag="{Binding}" Margin="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🚗 Автомобили">
+                <Grid Margin="10">
+                    <DataGrid x:Name="DataGridCars" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding CarID}" Width="50"/>
+                            <DataGridTextColumn Header="Марка" Binding="{Binding Brand}" Width="100"/>
+                            <DataGridTextColumn Header="Модель" Binding="{Binding Model}" Width="100"/>
+                            <DataGridTextColumn Header="Год" Binding="{Binding Year}" Width="60"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:C}}" Width="100"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                            <DataGridTextColumn Header="Поставщик" Binding="{Binding Suppliers.CompanyName}" Width="150"/>
+                            <DataGridTemplateColumn Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="✏️" Click="BtnEditCar_Click" Tag="{Binding}" Margin="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="🗑️" Click="BtnDeleteCar_Click" Tag="{Binding}" Margin="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="👔 Сотрудники">
+                <Grid Margin="10">
+                    <DataGrid x:Name="DataGridEmployees" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding EmployeeID}" Width="50"/>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                            <DataGridTextColumn Header="Должность" Binding="{Binding Position}" Width="150"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="120"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="150"/>
+                            <DataGridTemplateColumn Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="✏️" Click="BtnEditEmployee_Click" Tag="{Binding}" Margin="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="🗑️" Click="BtnDeleteEmployee_Click" Tag="{Binding}" Margin="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка: Поставщики -->
+            <TabItem Header="🏢 Поставщики">
+                <Grid Margin="10">
+                    <DataGrid x:Name="DataGridSuppliers" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding SupplierID}" Width="50"/>
+                            <DataGridTextColumn Header="Компания" Binding="{Binding CompanyName}" Width="*"/>
+                            <DataGridTextColumn Header="Контактное лицо" Binding="{Binding ContactPerson}" Width="150"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="120"/>
+                            <DataGridTextColumn Header="Тип" Binding="{Binding PartnerType}" Width="120"/>
+
+                            <!-- Колонка с кнопкой Изменить -->
+                            <DataGridTemplateColumn Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="✏️" Click="BtnEditSupplier_Click" Tag="{Binding}" Margin="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Колонка с кнопкой Удалить -->
+                            <DataGridTemplateColumn Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="🗑️" Click="BtnDeleteSupplier_Click" Tag="{Binding}" Margin="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- Вкладка: Заявки -->
+        <TabItem Header="📋 Заявки">
+            <Grid Margin="10">
+                <DataGrid x:Name="DataGridRequests" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding RequestID}" Width="50"/>
+                        <DataGridTextColumn Header="Клиент" Binding="{Binding Clients.FullName}" Width="150"/>
+                        <DataGridTextColumn Header="Авто" Binding="{Binding Cars.Brand}" Width="100"/>
+                        <DataGridTextColumn Header="Тип" Binding="{Binding RequestType}" Width="100"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding RequestDate, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <!-- Вкладка: Договоры -->
+        <TabItem Header="📄 Договоры">
+            <Grid Margin="10">
+                <DataGrid x:Name="DataGridContracts" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding ContractID}" Width="50"/>
+                        <DataGridTextColumn Header="Номер" Binding="{Binding ContractNumber}" Width="120"/>
+                        <DataGridTextColumn Header="Клиент" Binding="{Binding Clients.FullName}" Width="150"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding ContractDate, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding Amount, StringFormat={}{0:C}}" Width="100"/>
+                        <DataGridTextColumn Header="Оплата" Binding="{Binding PaymentMethod}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <!-- Вкладка: Платежи -->
+        <TabItem Header="💰 Платежи">
+            <Grid Margin="10">
+                <DataGrid x:Name="DataGridPayments" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding PaymentID}" Width="50"/>
+                        <DataGridTextColumn Header="Договор" Binding="{Binding Contracts.ContractNumber}" Width="120"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding PaymentDate, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding Amount, StringFormat={}{0:C}}" Width="100"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding PaymentStatus}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+
+
+        <!-- Панель кнопок внизу -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
+            Background="#FFF5F5F5">
+            <!-- Кнопки добавления -->
+            <Button Content="➕ Добавить клиента" Width="150" Height="35" Margin="5" 
+            Click="BtnAddClient_Click" Background="#FF4CAF50" Foreground="White"/>
+
+            <Button Content="➕ Добавить авто" Width="150" Height="35" Margin="5" 
+            Click="BtnAddCar_Click" Background="#FF4CAF50" Foreground="White"/>
+
+            <Button Content="➕ Добавить сотрудника" Width="150" Height="35" Margin="5" 
+            Click="BtnAddEmployee_Click" Background="#FF4CAF50" Foreground="White"/>
+
+            <!-- ВОТ ЭТУ КНОПКУ ДОБАВЛЯЕМ: -->
+            <Button Content="➕ Добавить поставщика" Width="150" Height="35" Margin="5" 
+            Click="BtnAddSupplier_Click" Background="#FF4CAF50" Foreground="White"/>
+
+            <Button Content="🔄 Обновить" Width="100" Height="35" Margin="5" 
+            Click="BtnRefresh_Click" Background="#FF2196F3" Foreground="White"/>
+        </StackPanel>
+    </Grid>
+</Window>
